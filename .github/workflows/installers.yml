@@ -19,20 +19,22 @@ on:
         required: false
         type: string
       platform:
-        description: 'Target platform to build (all, darwin, or win32)'
+        description: 'Target platform to build (all, darwin, darwin-arm64, darwin-x64, or win32)'
         required: false
         default: 'all'
         type: choice
         options:
           - all
           - darwin
+          - darwin-arm64
+          - darwin-x64
           - win32
 
 permissions:
   contents: read
 
 concurrency:
-  group: installers-${{ github.ref }}
+  group: installers-${{ github.ref }}-${{ inputs.platform || 'all' }}
   cancel-in-progress: false
 
 jobs:
@@ -43,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ (inputs.platform == 'darwin' && fromJSON('[{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]')) || (inputs.platform == 'win32' && fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"}]')) || fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]') }}
+        include: ${{ (inputs.platform == 'darwin-arm64' && fromJSON('[{"os":"macos-latest","platform":"darwin","arch":"arm64"}]')) || (inputs.platform == 'darwin-x64' && fromJSON('[{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]')) || (inputs.platform == 'darwin' && fromJSON('[{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]')) || (inputs.platform == 'win32' && fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"}]')) || fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
