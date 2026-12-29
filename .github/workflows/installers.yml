@@ -18,6 +18,15 @@ on:
         description: 'Existing release tag to attach rebuilt installers (optional)'
         required: false
         type: string
+      platform:
+        description: 'Target platform to build (all, darwin, or win32)'
+        required: false
+        default: 'all'
+        type: choice
+        options:
+          - all
+          - darwin
+          - win32
 
 permissions:
   contents: read
@@ -30,23 +39,11 @@ jobs:
   build:
     name: Installer (${{ matrix.os }}, ${{ matrix.arch }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            platform: win32
-            arch: x64
-          - os: windows-11-arm
-            platform: win32
-            arch: arm64
-          - os: macos-latest
-            platform: darwin
-            arch: arm64
-          - os: macos-15-intel
-            platform: darwin
-            arch: x64
+        include: ${{ (inputs.platform == 'darwin' && fromJSON('[{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]')) || (inputs.platform == 'win32' && fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"}]')) || fromJSON('[{"os":"windows-latest","platform":"win32","arch":"x64"},{"os":"windows-11-arm","platform":"win32","arch":"arm64"},{"os":"macos-latest","platform":"darwin","arch":"arm64"},{"os":"macos-15-intel","platform":"darwin","arch":"x64"}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
