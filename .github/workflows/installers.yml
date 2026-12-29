@@ -30,6 +30,11 @@ on:
           - darwin-arm64-26
           - darwin-x64
           - win32
+      online_only:
+        description: 'Build online installer only (skip large offline bundle)'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
@@ -85,15 +90,16 @@ jobs:
           if-no-files-found: error
 
       - name: Build Windows installer
-        if: runner.os == 'Windows'
+        if: runner.os == 'Windows' && !inputs.online_only
         shell: pwsh
         run: npm run dist:windows -- --arch ${{ matrix.arch }}
 
       - name: Build macOS installer
-        if: runner.os == 'macOS'
+        if: runner.os == 'macOS' && !inputs.online_only
         run: bash scripts/release/macos/package.sh ${{ matrix.arch }}
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.online_only }}
         with:
           name: installer-${{ matrix.platform }}-${{ matrix.arch }}-offline
           path: |
