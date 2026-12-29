@@ -2,6 +2,14 @@ Harness Mix
 
 Copyright 2026 Harness Mix contributors
 
+Fork Attribution / 开源声明
+This repository (https://github.com/cosiayen/harness-mix) is a fork of
+emo-xiaoyu/harness-mix (https://github.com/emo-xiaoyu/harness-mix).
+All original copyrights, license terms (dual-licensed under Apache License 2.0
+or MIT License), and third-party attribution notices below are preserved intact.
+Additional modifications and release builds (such as macOS DMG installers and
+CI/packaging fixes) are distributed under the same (Apache-2.0 OR MIT) terms.
+
 This product includes software developed by third-party open source projects.
 Third-party components remain subject to their respective licenses.
 

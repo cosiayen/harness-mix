@@ -6,6 +6,8 @@
 
 macOS/Linux 已加入源码构建与启动适配；目标系统的完整桌面验收仍需在对应机器执行。安装方式、Linux 桌面前提和支持边界见 [跨平台指南](docs/cross-platform.md)。
 
+> **开源声明**：本仓库（`cosiayen/harness-mix`）Fork 自上游开源项目 [`emo-xiaoyu/harness-mix`](https://github.com/emo-xiaoyu/harness-mix)，原始版权、源代码与第三方归属信息均完整保留，并继续遵循原项目的 [Apache License 2.0](LICENSE) / [MIT](LICENSE-MIT) 双许可证；第三方组件及素材归属详见 [NOTICE](NOTICE) 与 [`licenses/`](licenses/)。本 Fork 仅用于同步维护、打包修复及构建发行版安装包（如 macOS `.dmg`），不声称上游原作归属，也与上游作者无官方隶属关系。
+
 <p align="center">
   <img src="src/assets/brand-harness-mix.png" width="92" alt="Harness Mix logo">
 </p>
@@ -293,6 +295,8 @@ npm run e2e:codex
 
 Harness Mix 基于 [Apache License 2.0](LICENSE) 或 [MIT](LICENSE-MIT) 双许可证发布，可任选其一。第三方组件仍适用各自的许可证；归属信息见 [NOTICE](NOTICE)。
 
+本仓库（`cosiayen/harness-mix`）Fork 自 [`emo-xiaoyu/harness-mix`](https://github.com/emo-xiaoyu/harness-mix)，继续遵循相同的 `(Apache-2.0 OR MIT)` 双许可证，并保留上游版权声明与全部第三方许可证文件（[`licenses/`](licenses/)）。
+
 ---
 
 <a id="en"></a>
@@ -300,6 +304,8 @@ Harness Mix 基于 [Apache License 2.0](LICENSE) 或 [MIT](LICENSE-MIT) 双许�
 # Harness Mix
 
 macOS/Linux source builds and launch adaptation are in place; full desktop acceptance on those systems still has to run on the respective machines. See the [Cross-Platform Guide](docs/cross-platform.md) for install options, Linux desktop prerequisites and support boundaries.
+
+> **Open-Source Attribution**: This repository (`cosiayen/harness-mix`) is a fork of [`emo-xiaoyu/harness-mix`](https://github.com/emo-xiaoyu/harness-mix). Original copyrights, source code, and third-party notices are preserved in full under the upstream [Apache License 2.0](LICENSE) / [MIT](LICENSE-MIT) dual license; see [NOTICE](NOTICE) and [`licenses/`](licenses/) for third-party component and asset attribution. This fork is maintained for packaging fixes and release installer builds (e.g. macOS `.dmg`) and claims no authorship of or official affiliation with the upstream project.
 
 <p align="center">
   <img src="src/assets/brand-harness-mix.png" width="92" alt="Harness Mix logo">
@@ -590,3 +596,5 @@ Some E2E suites launch real Harnesses and may require local installs, sign-in or
 ## License
 
 Harness Mix is dual-licensed under [Apache License 2.0](LICENSE) or [MIT](LICENSE-MIT), at your option. Third-party components remain subject to their own licenses; see [NOTICE](NOTICE) for attribution.
+
+This repository (`cosiayen/harness-mix`) is a fork of [`emo-xiaoyu/harness-mix`](https://github.com/emo-xiaoyu/harness-mix), distributed under the same `(Apache-2.0 OR MIT)` dual license with upstream copyright and third-party license files ([`licenses/`](licenses/)) preserved.
